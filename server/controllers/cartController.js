@@ -223,6 +223,51 @@ const checkOut = async (req, res) => {
   };
 
 
+const buyAll = async (req, res) => {
+    try {
+        const userId = req.id
+        const user = await User.findById(userId)
+
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "You are not authorized."
+            })
+        }
+
+        if (!user.cart || user.cart.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Cart is empty. Add items before purchasing."
+            })
+        }
+
+        const session = await stripe.checkout.sessions.create({
+            payment_method_types: ['card'],
+            mode: 'payment',
+            line_items: user.cart.map(item => ({
+                price_data: {
+                    currency: 'usd',
+                    product_data: {
+                        name: item.title,
+                    },
+                    unit_amount: Math.round(item.price * 100),
+                },
+                quantity: item.quantity,
+            })),
+            success_url: `${process.env.ORIGIN}/success`,
+            cancel_url: `${process.env.ORIGIN}/cancel`,
+        })
+
+        res.status(200).json({ success: true, url: session.url })
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        })
+    }
+}
+
   const clearCart = async(req,res) =>{
     try{
         const userId = req.id
@@ -257,5 +302,6 @@ module.exports = {
     incrementQuantity,
     decrementQuantity,
     checkOut,
+    buyAll,
     clearCart
 }
