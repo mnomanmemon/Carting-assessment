@@ -10,7 +10,7 @@ It includes authentication, persistent carts, Stripe checkout, and a custom **Bu
 
 - **Frontend**: React 18, Vite, Redux Toolkit, React Router, Tailwind CSS, React Hot Toast  
 - **Backend**: Node.js, Express, MongoDB (Mongoose), JWT auth, Stripe  
-- **Tooling**: ESLint, Nodemon, Concurrently
+- **Tooling**: ESLint, Nodemon
 
 ---
 
@@ -66,8 +66,7 @@ Carting-assessment/
 ├─ .env                     # Frontend (Vite) env vars (e.g. VITE_SERVER_URL)
 ├─ package.json             # Root (client) scripts and deps
 ├─ vite.config.js
-├─ tailwind.config.js
-└─ Assessment.md            # Feature requirements (e.g. BuyALL)
+└─ tailwind.config.js
 ```
 
 ---
